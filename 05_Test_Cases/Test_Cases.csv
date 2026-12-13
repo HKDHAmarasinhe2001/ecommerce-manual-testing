@@ -1,0 +1,218 @@
+﻿"Test Case ID","Requirement ID","Test Scenario ID","Module","Test Case Title","Test Description","Preconditions","Test Data","Test Steps","Expected Result","Actual Result","Test Status","Priority","Testing Type","Execution Date","Defect ID","Evidence Reference","Remarks"
+"TC-001","NFR-01","TS001","UI and usability","Check desktop sign-in layout","Inspect the key sign-in elements at the desktop baseline.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","Desktop viewport at 100% Chrome zoom","1. Open https://www.saucedemo.com/ and confirm Chrome zoom is 100%.
+2. Record the viewport dimensions.
+3. Visually inspect the page title, Username and Password fields, and Login action.
+4. Check field alignment, label readability, and whether the complete Login action fits on screen.","Both fields and the Login action are readable, aligned, and free of clipping or overlap.","","Not Run","Medium","UI, Smoke","","","",""
+"TC-002","FR-01","TS002","Authentication","Sign in with the standard account","Check the valid credential path to inventory.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-001","1. Enter the Username and Password from TD-AUTH-001.
+2. Select Login once.
+3. Inspect the page heading and the visible catalog.","The same Chrome tab opens Products and shows the inventory.","","Not Run","High","Functional, Positive, Smoke","","","",""
+"TC-003","FR-02","TS003","Authentication","Reject a wrong password","Vary the password while keeping the public username valid.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-003","1. Open https://www.saucedemo.com/ in the current tab.
+2. Enter the valid Username and incorrect Password from TD-AUTH-003.
+3. Select Login once.
+4. Inspect the sign-in screen, inline error, and destination.","The sign-in page stays open, an invalid-credentials error appears, and Products does not open.","","Not Run","High","Functional, Negative","","","",""
+"TC-004","FR-03","TS004","Authentication","Submit with both credentials blank","Exercise the both-missing credential combination.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-006","1. Open https://www.saucedemo.com/ in the current tab.
+2. Clear Username and Password completely.
+3. Select Login once.
+4. Inspect the sign-in screen, inline error, and destination.","The sign-in page stays open and an error identifies a missing required field.","","Not Run","High","Functional, Negative","","","",""
+"TC-005","FR-05","TS005","Product listing","Check catalog completeness","Compare the visible products with the verified inventory reference for the cycle.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart. Have an agreed reference for the cycle's expected catalog entries.","TD-AUTH-001, cycle-specific inventory reference","1. Confirm with the tester which product names belong to the reference inventory for this cycle.
+2. Read all product names from top to bottom, scrolling to the end of Products.
+3. Compare the observed names and count with the reference and check for unintended duplicates.","The displayed product names and count match the cycle reference with each expected product present once.","","Not Run","High","Functional, Smoke","","","","If the reference is unavailable, mark the completeness comparison Blocked and record which prerequisite is missing."
+"TC-006","FR-05","TS006","Product listing","Check key information on product cards","Inspect the contents of each visible product card.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001","1. Open Products and scroll through every product card.
+2. For each card, inspect its name, description, image, price, and Add to cart action.
+3. Record the product name and missing element if any card has a blank or broken field.","Each card displays a name, description, loaded image, readable price, and Add to cart action.","","Not Run","High","Functional, UI","","","",""
+"TC-007","FR-07","TS007","Product sorting","Apply Name (A to Z)","Check the displayed name ordering and preservation of the product set.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Name (A to Z)","1. Record all visible product names before sorting.
+2. Open the sort control near the Products heading.
+3. Select Name (A to Z).
+4. Read the name on every card from the first card to the last and compare each adjacent pair.
+5. Compare the sorted product names with the original set.","The same products remain visible and their name values are in alphabetically ascending order.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-008","FR-07","TS008","Product sorting","Apply Name (Z to A)","Check the displayed name ordering and preservation of the product set.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Name (Z to A)","1. Record all visible product names before sorting.
+2. Open the sort control near the Products heading.
+3. Select Name (Z to A).
+4. Read the name on every card from the first card to the last and compare each adjacent pair.
+5. Compare the sorted product names with the original set.","The same products remain visible and their name values are in alphabetically descending order.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-009","FR-07","TS009","Product sorting","Apply Price (low to high)","Check the displayed price ordering and preservation of the product set.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Price (low to high)","1. Record all visible product names before sorting.
+2. Open the sort control near the Products heading.
+3. Select Price (low to high).
+4. Read the price on every card from the first card to the last and compare each adjacent pair.
+5. Compare the sorted product names with the original set.","The same products remain visible and their price values are in numeric ascending order. Either order is acceptable for tied prices.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-010","FR-07","TS010","Product sorting","Apply Price (high to low)","Check the displayed price ordering and preservation of the product set.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Price (high to low)","1. Record all visible product names before sorting.
+2. Open the sort control near the Products heading.
+3. Select Price (high to low).
+4. Read the price on every card from the first card to the last and compare each adjacent pair.
+5. Compare the sorted product names with the original set.","The same products remain visible and their price values are in numeric descending order. Either order is acceptable for tied prices.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-011","FR-08","TS011","Shopping cart","Add one product from inventory","Verify that an inventory add action creates the matching cart line.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Backpack","1. Locate Sauce Labs Backpack and note its name and price.
+2. Select Add to cart on that card once.
+3. Open the cart from the header.
+4. Inspect the product name and price in the cart.","The cart contains one Sauce Labs Backpack line with the same price shown on its card.","","Not Run","High","Functional, Positive, Smoke","","","",""
+"TC-012","FR-08","TS012","Shopping cart","Track the badge as items are added","Check the empty, one-item, and two-item badge states.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Backpack, Sauce Labs Bike Light","1. Inspect the badge in the header with the initial empty cart.
+2. Add Sauce Labs Backpack and record the badge value.
+3. Add Sauce Labs Bike Light and record the badge value.","The empty cart shows no positive count. The badge reads 1 after the first add and 2 after the second.","","Not Run","High","Functional, Positive","","","","Use the meaningful cart boundary of zero to one item."
+"TC-013","FR-19","TS013","Navigation and logout","Open and dismiss the navigation menu","Check the menu and the visibility of Logout without ending the session.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001","1. Select the menu button in the upper left of Products.
+2. Inspect the visible menu and locate Logout.
+3. Select the menu close control.
+4. Check the page heading and open the cart to verify the session is still active.","The menu opens, shows a readable Logout option, and closes on request. Products stays active and the cart is reachable.","","Not Run","Medium","Functional, UI","","","",""
+"TC-014","FR-08","TS015","Shopping cart","Check that two selected products appear in the cart","Confirm one cart line per distinct add.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light from Products and open the cart.","TD-AUTH-001, Sauce Labs Backpack, Sauce Labs Bike Light","1. Read all product names in the cart.
+2. Count the cart lines.
+3. Compare both names with the two products added during setup.","There are exactly two lines, one for Sauce Labs Backpack and one for Sauce Labs Bike Light.","","Not Run","High","Functional, Positive","","","",""
+"TC-015","FR-08","TS016","Shopping cart","Compare cart line details","Check displayed quantities and prices for the selected products.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Backpack, Sauce Labs Bike Light","1. Record the names and unit prices of Sauce Labs Backpack and Sauce Labs Bike Light.
+2. Add each product once and open the cart.
+3. For each named line, compare the displayed price with the recorded unit price and read the quantity.","Both names and unit prices match the catalog. Quantity is 1 on each line.","","Not Run","High","Functional, UI","","","",""
+"TC-016","FR-09","TS017","Shopping cart","Remove one of two cart products","Check removal using the cart line action.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light from Products and open the cart.","TD-AUTH-001, remove Sauce Labs Backpack","1. Verify the Backpack and Bike Light lines are present.
+2. Select Remove on the Sauce Labs Backpack line.
+3. Review all remaining product names in the cart.","Sauce Labs Backpack disappears and Sauce Labs Bike Light remains.","","Not Run","High","Functional, Positive","","","",""
+"TC-017","FR-09","TS017","Shopping cart","Remove a selected product from inventory","Check that the inventory Remove action updates the cart.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Backpack","1. Select Add to cart on Sauce Labs Backpack.
+2. Select Remove on the same card.
+3. Open the cart and inspect its contents.","The inventory card returns to Add to cart and the cart contains no Backpack line.","","Not Run","High","Functional, Positive","","","",""
+"TC-018","FR-09","TS018","Shopping cart","Track the badge after one removal","Verify the count changes from two items to one.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light from Products and open the cart.","TD-AUTH-001, remove Sauce Labs Backpack","1. Read the cart badge with both items present.
+2. Select Remove on Sauce Labs Backpack.
+3. Read the badge again and identify the remaining cart line.","The initial badge is 2, then shows 1 with only Sauce Labs Bike Light remaining.","","Not Run","High","Functional, Positive","","","",""
+"TC-019","FR-18","TS019","Navigation and logout","Return to Products from the cart","Check the destination of Continue Shopping.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack from Products and open the cart.","TD-AUTH-001","1. Confirm the cart page is open.
+2. Select Continue Shopping once.
+3. Read the heading and check that the catalog is visible.","Products opens and displays its catalog.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-020","FR-09","TS020","Shopping cart","Reach the empty cart after final removal","Verify the one-to-zero cart transition.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack from Products and open the cart.","TD-AUTH-001, remove Sauce Labs Backpack","1. Confirm the Backpack is the only cart line.
+2. Select Remove on that line.
+3. Inspect the cart contents, header badge, and Continue Shopping control.","The cart contains zero product lines and shows no positive badge count. Continue Shopping remains available.","","Not Run","High","Functional, Edge, UI","","","","No expectation is assigned to checkout from an empty cart."
+"TC-021","FR-18","TS021","Navigation and logout","Keep cart contents through Continue Shopping","Check that navigating away and back preserves the cart.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light from Products and open the cart.","TD-AUTH-001, two selected products","1. Record the two product names and their displayed quantities in the cart.
+2. Select Continue Shopping and check that Products opens.
+3. Reopen the cart from the header.
+4. Compare contents and quantities with the values you recorded.","The same two product lines and quantities remain after returning to the cart.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-022","FR-10","TS022","Shopping cart","Open checkout information from a populated cart","Verify that the cart can start checkout.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack from Products and open the cart.","TD-AUTH-001","1. Confirm that the Backpack line exists in the cart.
+2. Select Checkout once.
+3. Inspect the destination heading and the three customer information fields.","Checkout: Your Information opens with First Name, Last Name, and Zip/Postal Code fields.","","Not Run","High","Functional, Positive, Smoke","","","",""
+"TC-023","NFR-02","TS023","UI and usability","Enter complete values before submitting checkout","Check that each checkout field is visibly identifiable and editable.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-001","1. Locate First Name and enter the fictional first name.
+2. Locate Last Name and enter the fictional last name.
+3. Locate Zip/Postal Code and enter the fictional postal code.
+4. Move focus away and compare the displayed field values with the data.","Each label or placeholder identifies its field and each entered value remains visible before submission.","","Not Run","Medium","UI, Usability","","","",""
+"TC-024","FR-12","TS024","Checkout information","Validate all checkout fields empty","Check how checkout prompts for required values when all three fields are blank.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-005","1. Confirm Checkout: Your Information is open.
+2. Leave First Name, Last Name, and Zip/Postal Code empty.
+3. Select Continue once.
+4. Read the validation message and inspect the current page heading.","A validation message identifies a missing required field. Checkout remains on the information page.","","Not Run","High","Functional, Negative","","","",""
+"TC-025","FR-12","TS025","Checkout information","Validate missing First Name","Check that checkout stays on the information page with First Name missing.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-002","1. Confirm Checkout: Your Information is open.
+2. Leave First Name empty and fill Last Name and Zip/Postal Code from TD-CHK-002.
+3. Select Continue once.
+4. Read the validation message and inspect the current page heading.","A validation message identifies First Name. Checkout remains on the information page.","","Not Run","High","Functional, Negative","","","",""
+"TC-026","FR-12","TS026","Checkout information","Validate missing Last Name","Check that checkout stays on the information page with Last Name missing.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-003","1. Confirm Checkout: Your Information is open.
+2. Fill First Name and Zip/Postal Code from TD-CHK-003 and leave Last Name empty.
+3. Select Continue once.
+4. Read the validation message and inspect the current page heading.","A validation message identifies Last Name. Checkout remains on the information page.","","Not Run","High","Functional, Negative","","","",""
+"TC-027","FR-12","TS027","Checkout information","Validate missing Zip/Postal Code","Check that checkout stays on the information page with Zip/Postal Code missing.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-004","1. Confirm Checkout: Your Information is open.
+2. Fill First Name and Last Name from TD-CHK-004 and leave Zip/Postal Code empty.
+3. Select Continue once.
+4. Read the validation message and inspect the current page heading.","A validation message identifies Zip/Postal Code. Checkout remains on the information page.","","Not Run","High","Functional, Negative","","","",""
+"TC-028","FR-11","TS028","Checkout information","Continue with complete checkout information","Verify that all three supplied fields allow progression.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-001","1. Enter all three values from TD-CHK-001 into their matching fields.
+2. Select Continue once.
+3. Read the destination heading and look for the selected order line.","Checkout: Overview opens and lists the Backpack.","","Not Run","High","Functional, Positive, Smoke","","","",""
+"TC-029","FR-14","TS029","Order overview","Compare overview lines with cart lines","Reconcile overview names, quantities, and prices.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light from Products and open the cart.","TD-CHK-001, two selected products","1. Record the name, displayed unit price, and quantity for each cart line.
+2. Select Checkout, enter TD-CHK-001, and select Continue.
+3. Compare the two overview lines with the recorded cart values.","Overview shows both items with the same names, unit prices, and quantities as the cart.","","Not Run","High","Functional, Positive","","","",""
+"TC-030","FR-15","TS030","Order overview","Reconcile a multiple-item subtotal","Verify the subtotal by multiplying quantities by their displayed unit prices.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light, open the cart, select Checkout, complete the form with TD-CHK-001, and select Continue.","TD-CHK-001, two distinct products","1. Read each overview quantity and unit price.
+2. Multiply each displayed unit price by its quantity using cent precision.
+3. Add the line amounts and compare the result with Item total.","Item total equals the sum of line amounts to the cent.","","Not Run","High","Functional, Positive","","","",""
+"TC-031","FR-15","TS031","Order overview","Check the displayed tax line","Verify that the tax label and amount are readable.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light, open the cart, select Checkout, complete the form with TD-CHK-001, and select Continue.","TD-CHK-001","1. Scroll to the price summary on Checkout: Overview.
+2. Locate Tax and read the displayed amount.
+3. Check that the amount includes the same currency symbol as the subtotal and has two decimal places.","A readable Tax line shows a non-negative currency amount with two decimal places.","","Not Run","High","Functional, UI","","","","The tax rate is unspecified. Total arithmetic is checked separately under TS032."
+"TC-032","FR-15","TS032","Order overview","Reconcile the final order total","Verify that the displayed amount adds subtotal and tax.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light, open the cart, select Checkout, complete the form with TD-CHK-001, and select Continue.","TD-CHK-001, two distinct products","1. Record the Item total and Tax displayed in the order overview.
+2. Add those two amounts using cent precision.
+3. Compare the sum with the displayed Total.","The displayed Total equals displayed Item total plus Tax to the cent.","","Not Run","High","Functional, Positive","","","",""
+"TC-033","FR-17","TS033","Order completion","Finish the order and check confirmation","Verify the transition from overview to a visible completion message.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light, open the cart, select Checkout, complete the form with TD-CHK-001, and select Continue.","TD-CHK-001","1. Confirm Checkout: Overview is open.
+2. Select Finish once.
+3. Read the destination heading and confirmation message.","The checkout completion screen opens and shows a readable message confirming that the practice order was completed.","","Not Run","High","Functional, Positive, Smoke","","","",""
+"TC-034","FR-16","TS035","Order overview","Cancel from the order overview","Verify the cancellation destination before order completion.","Sign in with TD-AUTH-001. Add Sauce Labs Backpack and Sauce Labs Bike Light, open the cart, select Checkout, complete the form with TD-CHK-001, and select Continue.","TD-CHK-001","1. Confirm Checkout: Overview is open.
+2. Select Cancel without selecting Finish.
+3. Inspect the destination heading and whether any completion screen appears.","Products opens and the order completion screen does not appear.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-035","FR-02","TS036","Authentication","Reject an unknown username","Keep the public practice password and change the username.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-002","1. Open https://www.saucedemo.com/ in the current tab.
+2. Enter the unknown Username and practice Password from TD-AUTH-002.
+3. Select Login once.
+4. Inspect the sign-in screen, inline error, and destination.","The sign-in page stays open, an invalid-credentials error appears, and Products does not open.","","Not Run","High","Functional, Negative","","","",""
+"TC-036","FR-02","TS036","Authentication","Reject simultaneously invalid credentials","Complete the invalid-username and invalid-password decision-table combination.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-008","1. Enter the unknown Username and incorrect Password from TD-AUTH-008.
+2. Select Login once.
+3. Inspect the sign-in error and confirm whether the Products page was reached.","The sign-in page stays open and displays an invalid-credentials error. Products does not open.","","Not Run","High","Functional, Negative","","","","Decision-table combination: both entered credentials are invalid."
+"TC-037","FR-03","TS038","Authentication","Submit with Username empty","Check required validation when only Username is empty.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-004","1. Open https://www.saucedemo.com/ in the current tab.
+2. Clear Username completely and enter the Password from TD-AUTH-004.
+3. Select Login once.
+4. Inspect the sign-in screen, inline error, and destination.","A message identifies the missing Username and the sign-in page stays open.","","Not Run","High","Functional, Negative","","","",""
+"TC-038","FR-03","TS039","Authentication","Submit with Password empty","Check required validation when only Password is empty.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-005","1. Open https://www.saucedemo.com/ in the current tab.
+2. Enter the Username from TD-AUTH-005 and clear Password completely.
+3. Select Login once.
+4. Inspect the sign-in screen, inline error, and destination.","A message identifies the missing Password and the sign-in page stays open.","","Not Run","High","Functional, Negative","","","",""
+"TC-039","FR-04","TS040","Authentication","Reject public locked account","Check the distinct locked-account outcome.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-007","1. Open https://www.saucedemo.com/ in the current tab.
+2. Enter the locked Username and Password from TD-AUTH-007.
+3. Select Login once.
+4. Inspect the sign-in screen, inline error, and destination.","The sign-in page stays open and the error explains that the account is locked out.","","Not Run","High","Functional, Negative, Smoke","","","",""
+"TC-040","FR-19","TS044","Navigation and logout","Log out through the navigation menu","Verify the signed-in to signed-out transition.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001","1. Open the navigation menu from Products.
+2. Select Logout once.
+3. Check the page and confirm the sign-in form is displayed.","SauceDemo returns to the sign-in screen with Username and Password fields.","","Not Run","High","Functional, Positive, Smoke","","","",""
+"TC-041","FR-20","TS045","Navigation and logout","Open the inventory URL after logout","Verify access control using ordinary browser navigation in the same signed-out session.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, the URL observed while signed in","1. Copy the current Products URL from Chrome's address bar.
+2. Open the navigation menu and select Logout. Verify that the sign-in form opens.
+3. Paste the saved inventory URL into the same tab's address bar and press Enter.
+4. Read the page or access message. Reload once and check the page again.","The protected inventory page is blocked or redirects to sign-in both on direct navigation and after reload.","","Not Run","High","Functional, Negative, Session","","","","This is a normal browser session check. Browser Back observations can be recorded separately."
+"TC-042","FR-20","TS045","Navigation and logout","Open the cart URL after logout","Verify access control using ordinary browser navigation in the same signed-out session.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, the URL observed while signed in","1. Open the cart from Products.
+2. Copy the current cart URL from Chrome's address bar.
+3. Open the navigation menu and select Logout. Verify that the sign-in form opens.
+4. Paste the saved cart URL into the same tab's address bar and press Enter.
+5. Read the page or access message. Reload once and check the page again.","The protected cart page is blocked or redirects to sign-in both on direct navigation and after reload.","","Not Run","High","Functional, Negative, Session","","","","This is a normal browser session check. Browser Back observations can be recorded separately."
+"TC-043","FR-06","TS046","Product details","Open and verify product details","Compare the selected detail page with its inventory card.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Backpack","1. Record the Backpack name and price on Products.
+2. Select the product name.
+3. Compare the detail page name and price with the inventory values.
+4. Check that the detail image, description, and Back to products control are visible.","The detail page shows the matching name and price, a loaded image, a description, and a return control.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-044","FR-06","TS046","Product details","Return to inventory from product details","Verify the in-page product-details return path.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Bike Light","1. Open Sauce Labs Bike Light by selecting its name on Products.
+2. Confirm the Bike Light detail page opens.
+3. Use Back to products and check the destination.","Products opens again and shows the catalog.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-045","FR-13","TS047","Checkout information","Cancel from checkout information","Check that Cancel returns to the populated cart.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-AUTH-001, Sauce Labs Backpack","1. Confirm Checkout: Your Information is open.
+2. Select Cancel once.
+3. Inspect the destination heading and read the listed products.","The cart opens and retains one Sauce Labs Backpack line.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-046","FR-17","TS048","Order completion","Return to inventory from completion","Verify the destination of Back Home.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, and check out using TD-CHK-001. On Checkout: Overview, choose Finish and start at the completion screen.","TD-CHK-001","1. Confirm that the checkout completion screen is open.
+2. Select Back Home.
+3. Read the destination heading and check that product cards are visible.","Products opens and displays the catalog.","","Not Run","Medium","Functional, Positive","","","",""
+"TC-047","NFR-03","TS049","UI and usability","Operate sign-in with the keyboard","Check sign-in tab order, visible focus, and activation.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-001","1. With the page loaded, use Tab until Username receives focus and verify focus is visible.
+2. Type the Username. Tab to Password, inspect focus, and type the Password.
+3. Tab to Login and inspect focus. Press Enter.
+4. Read the destination heading.","Keyboard focus is visible on Username, Password, and Login in a usable order. Enter activates Login and opens Products.","","Not Run","Medium","UI, Usability","","","",""
+"TC-048","NFR-03","TS049","UI and usability","Operate checkout information with the keyboard","Check the checkout form tab order and Continue action.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-001","1. Use Tab to reach First Name and inspect the focus indicator.
+2. Enter First Name and use Tab to reach and fill Last Name and Zip/Postal Code.
+3. Continue pressing Tab until Continue receives focus. Observe the indicator on each required control.
+4. Press Enter on Continue and check the destination heading.","The required fields and Continue can be reached in a usable order with visible focus. Enter opens Checkout: Overview with the valid data.","","Not Run","Medium","UI, Usability","","","",""
+"TC-049","NFR-04","TS050","UI and usability","Use sign-in at narrow viewport width","Check usability of the key sign-in controls at 390 CSS pixels.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-001, viewport 390 × 844 CSS pixels","1. Open Chrome DevTools device toolbar and choose Responsive.
+2. Set width to 390 CSS pixels and height to 844. Keep Chrome page zoom at 100%.
+3. Inspect the Username, Password, and Login controls. Vertically scroll if needed.
+4. Enter TD-AUTH-001 and select Login.
+5. Read the destination heading. Restore the viewport after the check.","The sign-in controls are readable and usable without horizontal scrolling to reach them. The valid submission opens Products.","","Not Run","Medium","UI, Usability","","","",""
+"TC-050","NFR-04","TS050","UI and usability","Use checkout information at narrow viewport width","Check the checkout fields and primary action at 390 CSS pixels.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-001, viewport 390 × 844 CSS pixels","1. Open Chrome DevTools device toolbar and set Responsive dimensions to 390 × 844 CSS pixels.
+2. Inspect the three field labels and Continue action. Vertically scroll if needed.
+3. Enter TD-CHK-001 and select Continue.
+4. Check the destination heading. Restore the viewport after the check.","Each required field and Continue can be seen and operated without horizontal scrolling to reach them. Valid inputs open Checkout: Overview.","","Not Run","Medium","UI, Usability","","","",""
+"TC-051","NFR-01","TS051","UI and usability","Review desktop layout through the purchase flow","Check readability, spacing, and access to primary actions across the storefront.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-CHK-001, desktop viewport at 100% Chrome zoom","1. Record the desktop viewport at 100% zoom.
+2. Inspect product names, prices, and add controls on Products and on the Backpack detail page.
+3. Add the Backpack and open the cart. Inspect the line and Checkout control for clipping or overlap.
+4. Continue through the information form and overview using TD-CHK-001. Inspect field alignment, prices, and primary action labels.
+5. Choose Finish and check the confirmation and Back Home control.","The inspected headings, fields, prices, and primary controls are readable, aligned, and free of clipping or overlap at the recorded viewport.","","Not Run","Medium","UI, Usability","","","",""
+"TC-052","NFR-02","TS052","UI and usability","Recover from missing sign-in information","Check error readability and correction on the sign-in form.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-004, TD-AUTH-001","1. Enter the practice Password and leave Username empty.
+2. Select Login and locate the missing-field message.
+3. Read the message and enter the standard Username.
+4. Submit the corrected credentials and inspect the destination.","The error is readable and identifies Username. The user can correct the field and reach Products.","","Not Run","Medium","UI, Usability, Negative","","","",""
+"TC-053","NFR-02","TS052","UI and usability","Recover from missing checkout information","Check error readability and correction on the checkout form.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-004, TD-CHK-001","1. Enter First Name and Last Name and leave Zip/Postal Code empty.
+2. Select Continue and read the missing-field message.
+3. Enter the postal code from TD-CHK-001. Fill any cleared required fields using TD-CHK-001.
+4. Select Continue again and inspect the destination.","The error is readable and identifies the postal code field. With complete inputs, the form opens Checkout: Overview.","","Not Run","Medium","UI, Usability, Negative","","","",""
+"TC-054","NFR-05","TS053","UI and usability","Review visual consistency across storefront pages","Compare images, recurring navigation labels, and action colors across similar views.","Sign in with TD-AUTH-001 in a fresh Chrome session. Start on Products with an empty cart.","TD-AUTH-001, Sauce Labs Backpack","1. Inspect the visible product images on Products for broken or missing assets.
+2. Open the Backpack detail page and check the product image and Add to cart label against the catalog.
+3. Add the item and compare the cart header control and available action styling in detail, cart, and checkout.
+4. Record any differing labels or colors for the same action or status and the pages involved.","Product images load. Equivalent labels and color cues are consistent across the reviewed views.","","Not Run","Low","UI, Usability","","","",""
+"TC-055","FR-01, FR-08, FR-10, FR-11, FR-14, FR-15, FR-17, FR-19","TS054","Order completion","Complete the purchase flow and log out","Run a full practice order through sign-in, cart, review, confirmation, and logout.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-001, TD-CHK-001, Sauce Labs Backpack and Sauce Labs Bike Light","1. Sign in with TD-AUTH-001 and confirm Products is visible.
+2. Add the Backpack and Bike Light, open the cart, and check both selected lines and their prices.
+3. Select Checkout, fill the three fields using TD-CHK-001, and select Continue.
+4. Verify both order lines. Calculate the line subtotal and add displayed tax to compare with the displayed Total.
+5. Select Finish, read the confirmation, and use Back Home.
+6. Open the navigation menu, choose Logout, and confirm that the sign-in form appears.","Both products carry through to the overview with matching displayed prices. Totals reconcile, confirmation appears, and Logout returns to sign-in.","","Not Run","High","End-to-End, Positive, Regression","","","",""
+"TC-056","FR-02, FR-03","TS055","UI and usability","Explore nonstandard credential variants","Observe how the sign-in form handles input normalization.","Open Chrome on Windows in a fresh private window. Start signed out at the SauceDemo sign-in page.","TD-AUTH-009, TD-AUTH-010, TD-AUTH-011, TD-AUTH-012","1. Start each variant in a fresh private Chrome session on the sign-in page.
+2. For each referenced record, enter the exact Username and Password including the specified spaces or case.
+3. Select Login once. Record the variant, destination, and any visible error. If sign-in succeeds, close that private session before starting the next variant.
+4. After the final variant, submit TD-AUTH-001 in a fresh session as a baseline comparison.","The sign-in screen gives a readable outcome for each submission and stays usable. Record whether each variant was accepted, trimmed, or rejected.","","Not Run","Medium","Exploratory, Edge","","","","Error guessing. Case and trimming rules are unconfirmed. Record an observation when a variant diverges from the baseline."
+"TC-057","FR-11, FR-12","TS055","UI and usability","Explore checkout character and postal input formats","Check whether unusual fictional values remain visible or trigger validation.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-006 through TD-CHK-012, TD-CHK-016","1. For each referenced record, reopen a clean checkout information form with the Backpack in the cart. If a prior variant reached Overview, return to a fresh signed-in flow.
+2. Enter the exact first name, last name, and postal code values including any spaces or leading zero.
+3. Before submission, compare the field display with the test data. Select Continue and record the displayed validation message or destination.
+4. Reset the form before the next record. Finish by submitting TD-CHK-001 as the comparison case.","Inputs and any errors remain readable during the check. Record acceptance, normalization, or rejection and whether the valid comparison advances.","","Not Run","Medium","Exploratory, Edge","","","","Error guessing. Field character and postal format rules are unconfirmed."
+"TC-058","FR-11, FR-12","TS055","UI and usability","Explore short and long checkout inputs","Observe handling of exactly one, 64, and 256 characters without assuming a field limit.","Sign in with TD-AUTH-001, add Sauce Labs Backpack, open the cart, and select Checkout. Start at Checkout: Your Information.","TD-CHK-013, TD-CHK-014, TD-CHK-015","1. For each record, reopen a clean checkout information form with the Backpack in the cart.
+2. Enter or paste the exact values from the record. Check whether Chrome displays the full supplied value or whether characters appear truncated.
+3. Select Continue and record the destination and any validation feedback for that record.
+4. Return to a clean form before the next record.","The form responds without an unusable layout. Record the observed input length, truncation if visible, validation feedback, and whether the form advances.","","Not Run","Medium","Exploratory, Edge","","","","Exploratory length probes. No minimum or maximum application boundary is asserted."

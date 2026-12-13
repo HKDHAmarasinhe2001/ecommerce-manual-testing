@@ -1,0 +1,16 @@
+# Office lock and recovery files
+~$*
+*.asd
+*.wbk
+*.xlk
+
+# Operating system metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Local temporary files
+*.tmp
+*.temp
+*.swp
