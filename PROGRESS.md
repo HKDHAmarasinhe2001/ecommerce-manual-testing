@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-All six portfolio phases are complete for local review. Baseline recorded 55 passed, two failed, and one blocked. Catalog verification, the local keyboard-focus issue, and final test-plan closeout remain open. The project owner approved the GitHub push.
+All six portfolio phases are complete. The owner approved test-cycle closeout on 13 December 2026. Baseline recorded 55 passed, two failed, and one blocked. Catalog verification and the local keyboard-focus issue remain open. The portfolio was pushed to GitHub.
 
 | Work item | Status | Evidence or dependency |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ All six portfolio phases are complete for local review. Baseline recorded 55 pas
 | Phase 3 scenario review and test design | Complete | Reviewed the 45 original scenarios, added 10, and designed 58 cases with 28 data records. All 25 baseline requirements have designed cases. [Scenario review](04_Test_Scenarios/Scenario_Review.md), [case inventory](05_Test_Cases/Test_Cases.csv), [test data](06_Test_Data/Test_Data.csv), and [traceability matrix](02_Requirements/Requirements_Traceability_Matrix.csv). |
 | Phase 4 workbook and readiness | Complete | Delivered and verified the [11-sheet QA workbook](E-Commerce%20Manual%20Testing%20-%20QA%20Workbook.xlsx), [execution guide](07_Test_Execution/Execution_Guide.md), [Jira template](08_Bug_Reports/Jira_Defect_Template.md), [regression guide](09_Regression_Testing/Regression_Guide.md), [UI guide](10_UI_Testing/UI_Checklist_Guide.md), and three report templates. |
 | Phase 5 execution and evidence | Complete with open findings | Recorded the [nine-case smoke run](07_Test_Execution/Smoke_Run.md) in the workbook under Smoke. Eight passed. Catalog completeness was blocked pending an agreed product list. Baseline now includes the UI, responsive, exploratory sign-in, and end-to-end checks. Two keyboard-focus cases failed and are linked to [LOCAL-001](08_Bug_Reports/LOCAL-001_Keyboard_Focus.md). Both exploratory checkout cases passed with observed input behavior recorded. The catalog reference and the local keyboard-focus issue remain open. |
-| Phase 6 reporting and portfolio | Complete for local review | Completed the [execution report](11_Test_Reports/Test_Execution_Report.md), [defect summary](11_Test_Reports/Defect_Summary_Report.md), and [final test summary](11_Test_Reports/Final_Test_Summary_Report.md). Updated the [portfolio README](README.md) and [publishing checklist](13_GitHub/Publishing_Checklist.md). |
+| Phase 6 reporting and portfolio | Complete with owner-approved closeout | Completed the [execution report](11_Test_Reports/Test_Execution_Report.md), [defect summary](11_Test_Reports/Defect_Summary_Report.md), and [final test summary](11_Test_Reports/Final_Test_Summary_Report.md). Updated the [portfolio README](README.md) and [publishing checklist](13_GitHub/Publishing_Checklist.md). |
 
 ## Phase log
 
@@ -32,3 +32,5 @@ All six portfolio phases are complete for local review. Baseline recorded 55 pas
 - **2026-12-13** — Saved ten additional Baseline results. The 390 × 844 responsive checks and the end-to-end purchase passed. Login and Continue showed no discernible visual keyboard focus, so the two keyboard cases failed and a local issue draft was created.
 - **2026-12-13** — Completed the exploratory checkout input cases and reconciled all 58 Baseline dispositions. Catalog completeness remains blocked pending an agreed product list. The keyboard-focus issue remains a local draft and has no Jira issue key.
 - **2026-12-13** — Reconciled both test cycles against the workbook, completed the reports and portfolio README, and documented the remaining risks. The owner’s final review and publishing approval remain pending.
+- **2026-12-13** — Published the reviewed portfolio to the requested GitHub repository on main and verified [commit eb7a29a](https://github.com/HKDHAmarasinhe2001/ecommerce-manual-testing/commit/eb7a29a13afc9ef8bf9d3d1204cbf96bc9494dc9).
+- **2026-12-13** — Recorded the owner's approval to close the test cycle with TC-005 still Blocked and catalog completeness unverified. LOCAL-001 remains open for retesting after a verified change. Updated the local final test summary.
